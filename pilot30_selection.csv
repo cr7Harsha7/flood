@@ -1,0 +1,31 @@
+idx,image_id,source_file,sel_scene,sel_depth,sel_lighting,sel_quality,sel_viewpoint,sel_note
+1,04e7f17dc64f,04e7f17dc64f.jpg,open_parking,mid,day,good,aerial,"oblique aerial, cars in flooded lot"
+6,0af704e08a6d,0af704e08a6d.png,arterial,mid,day,good,ground,traffic in brown water
+11,12334df3a5be,12334df3a5be.jpg,arterial,mid,day,good,ground,"open road, signboard (curated B3)"
+12,125c91fc67c6,125c91fc67c6.jpg,graphic,n_a,day,screenshot,graphic,newspaper BBMP infographic - is_flood_scene edge
+16,1628cbe28848,1628cbe28848.jpg,residential,mid,day,good,ground,"leafy lane, two-wheelers"
+21,1b885fa5a9da,1b885fa5a9da.jpg,open_area,unclear,day,good,ground,white FLOATING object vs wall - grounding test
+23,1c4ccaeab1b8,1c4ccaeab1b8.jpg,underpass,deep,day,good,ground,"underpass mouth, red/white poles, deep brown water"
+30,227d8f4b36b3,227d8f4b36b3.jpeg,arterial,mid,day,good,dashcam,dashcam wake/spray (curated B3)
+35,254d3e1fd219,254d3e1fd219.jpg,arterial,deep,day,good,ground,green tractor trolley rescue
+37,26c9a6cb0408,26c9a6cb0408.webp,arterial,deep,day,good,ground,"truck+bus+auto jam, possible animal"
+40,29839fcab88f,29839fcab88f.jpg,residential,very_deep,day,good,ground,car submerged to roof
+53,34dbcd819240,34dbcd819240.jpg,market,mid,day,good,ground,"cart pushed through water, shops"
+54,362bde55a5eb,362bde55a5eb.jpg,waterbody,unclear,day,good,ground,storm drain gushing
+60,3c842c05e345,3c842c05e345.jpg,underpass,deep,lowlight,good,ground,"dark tunnel, lone scooter"
+63,3d9381c5945d,3d9381c5945d.jpg,residential,mid,day,good,ground,"narrow lane, people + two-wheelers"
+67,40041121845d,40041121845d.jpg,arterial,very_deep,day,good,ground,submerged red car + rescue boat
+71,4649f733427c,4649f733427c.jpg,arterial,mid,day,good,dashcam,bonnet POV over flooded road
+82,4d40bfa591c6,4d40bfa591c6.jpg,arterial,mid,day,poor,screenshot,"low-res TV news still, chyron overlay"
+86,510a59cbcce5,510a59cbcce5.jpg,waterbody,shallow_mid,sunny,good,ground,"lake overflow, blue sky, cars on causeway"
+91,55952c499ff0,55952c499ff0.jpg,market,mid,day,good,ground,"shopfronts, potted plants (informal objs), scooters"
+99,5eeaef8066fc,5eeaef8066fc.jpeg,residential,mid,day,good,ground,person wading past apartments
+100,5f44a4472871,5f44a4472871.jpg,underpass,mid_deep,day,good,ground,"underpass, red car + scooters"
+106,60714cbdfb46,60714cbdfb46.jpg,rescue_camp,deep,night,lowlight,ground,"night rescue, lights, debris pile, crowd"
+155,89889883db56,89889883db56.jpg,open_parking,deep,day,good,aerial,"aerial car park, dozens of cars in water"
+189,a10b5e1ab2d1,a10b5e1ab2d1.jpg,arterial,shallow,raining,good,ground,cyclist under umbrella in rain
+222,b96c2bc92d4b,b96c2bc92d4b.jpg,arterial,mid,day,good,elevated,"elevated ORR long stretch, buses/cars"
+232,c625221abd36,c625221abd36.jpg,residential,very_deep,day,good,ground,half-submerged car + boat
+238,ca48e3462403,ca48e3462403.webp,waterbody,unclear,day,good,ground,green canal/drain overflow
+247,d3270dde466a,d3270dde466a.jpg,arterial,flowing,night,lowlight,ground,"night, spotlight on rushing water, rescue"
+304,f762f6c0ad5c,f762f6c0ad5c.jpg,residential,very_deep,day,good,ground,submerged red car + rescuers wading

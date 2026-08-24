@@ -1,0 +1,7 @@
+model_list:
+  - model_name: claude-3-5-sonnet-20241022
+    litellm_params:
+      model: ollama/qwen3.5:9b # Change to your specific local Qwen model tag
+  - model_name: claude-3-5-haiku-20241022
+    litellm_params:
+      model: ollama/qwen3.5:9b

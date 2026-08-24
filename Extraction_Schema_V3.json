@@ -1,0 +1,128 @@
+{
+  "_comment": "JSON Schema for FloodSaathi extraction v3. Pass this as Ollama's `format` parameter (NOT format:'json'). Constrained decoding makes null-enums and invalid values structurally impossible rather than merely discouraged — this is FIX 2 solved at the decoder level, which matters far more for a 9B model than for a frontier model.",
+
+  "type": "object",
+  "properties": {
+    "is_flood_scene": { "type": "boolean" },
+    "flood_confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+
+    "geography": {
+      "type": "object",
+      "properties": {
+        "appears_indian": { "type": "string", "enum": ["yes", "no", "unclear"] },
+        "evidence": { "type": "string" }
+      },
+      "required": ["appears_indian", "evidence"],
+      "additionalProperties": false
+    },
+
+    "scene": {
+      "type": "object",
+      "properties": {
+        "scene_type": {
+          "type": "string",
+          "enum": ["residential_street", "arterial_road", "underpass", "market", "open_area", "waterbody_overflow", "indoor", "other"]
+        },
+        "water_state": { "type": "string", "enum": ["still", "flowing_slow", "flowing_fast", "unclear"] },
+        "water_appearance": { "type": "string", "enum": ["clear", "turbid_brown", "sewage_dark", "unclear"] },
+        "weather": { "type": "string", "enum": ["raining", "overcast", "sunny", "night", "unclear"] },
+        "viewpoint": {
+          "type": "string",
+          "enum": ["ground_level", "elevated_vantage", "elevated_window", "vehicle_dashcam", "aerial_drone", "cctv", "unclear"]
+        },
+        "camera_datum": {
+          "type": "string",
+          "enum": ["on_road", "on_raised_structure", "elevated_above_water", "in_vehicle", "unclear"]
+        },
+        "image_quality": { "type": "string", "enum": ["good", "usable", "poor"] },
+        "quality_issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["blur", "rain_streaks", "low_light", "compression", "watermark", "screenshot_ui", "heavy_crop"]
+          }
+        },
+        "wetline_type": {
+          "type": "string",
+          "enum": ["current_water", "mud_mark_above_water", "wicking_on_fabric", "wet_road_no_standing_water", "unclear"]
+        },
+        "peak_mark_visible": { "type": "boolean" },
+        "ordinal_band_guess": { "type": "string", "enum": ["B0", "B1", "B2", "B3", "B4", "unclear"] },
+        "band_guess_basis": { "type": "string" }
+      },
+      "required": ["scene_type", "water_state", "water_appearance", "weather", "viewpoint", "camera_datum", "image_quality", "quality_issues", "wetline_type", "peak_mark_visible", "ordinal_band_guess", "band_guess_basis"],
+      "additionalProperties": false
+    },
+
+    "objects": {
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["two_wheeler", "three_wheeler", "car", "bus_truck", "human", "infrastructure", "informal_object", "animal"]
+          },
+          "class_specific": { "type": ["string", "null"] },
+          "class_confidence": { "type": "string", "enum": ["high", "medium", "low", "unclear"] },
+          "region_in_image": {
+            "type": "string",
+            "enum": ["left-near", "left-mid", "left-far", "center-near", "center-mid", "center-far", "right-near", "right-mid", "right-far"]
+          },
+          "submergence_state": {
+            "type": "string",
+            "enum": ["dry", "partially_submerged", "fully_submerged", "not_in_water"]
+          },
+          "grounding_state": {
+            "type": "string",
+            "enum": ["grounded", "floating", "fallen_over", "drifting_displaced", "unclear"]
+          },
+          "grounding_basis": { "type": "string", "minLength": 5 },
+          "waterline_landmark": { "type": ["string", "null"] },
+          "landmark_visibility": {
+            "type": "string",
+            "enum": ["clear", "partially_occluded", "inferred", "unclear"]
+          },
+          "datum_flag": {
+            "type": "string",
+            "enum": ["on_road", "on_footpath", "on_plinth", "on_median", "on_vehicle", "unclear"]
+          },
+          "flow_disturbance": {
+            "type": "string",
+            "enum": ["none", "bow_wave", "wake", "white_water", "unclear"]
+          },
+          "age_band": { "type": "string", "enum": ["child", "teen", "adult", "unclear"] },
+          "posture": {
+            "type": "string",
+            "enum": ["standing", "walking", "crouching", "sitting", "on_vehicle", "unclear"]
+          },
+          "occluded_by": { "type": ["string", "null"] },
+          "distance_band": { "type": "string", "enum": ["near", "mid", "far", "unclear"] },
+          "usable_as_reference": { "type": "boolean" },
+          "notes": { "type": ["string", "null"] }
+        },
+        "required": ["category", "class_specific", "class_confidence", "region_in_image", "submergence_state", "grounding_state", "grounding_basis", "waterline_landmark", "landmark_visibility", "datum_flag", "flow_disturbance", "age_band", "posture", "occluded_by", "distance_band", "usable_as_reference", "notes"],
+        "additionalProperties": false
+      }
+    },
+
+    "crowd_overflow": {
+      "type": "object",
+      "properties": {
+        "truncated": { "type": "boolean" },
+        "estimated_total_objects": { "type": "string" },
+        "note": { "type": ["string", "null"] }
+      },
+      "required": ["truncated", "estimated_total_objects", "note"],
+      "additionalProperties": false
+    },
+
+    "usable_for_depth": { "type": "boolean" },
+    "unusable_reason": { "type": ["string", "null"] },
+    "geolocation_clues": { "type": "array", "items": { "type": "string" } }
+  },
+
+  "required": ["is_flood_scene", "flood_confidence", "geography", "scene", "objects", "crowd_overflow", "usable_for_depth", "unusable_reason", "geolocation_clues"],
+  "additionalProperties": false
+}

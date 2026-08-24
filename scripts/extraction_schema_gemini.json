@@ -1,0 +1,412 @@
+{
+  "required": [
+    "is_flood_scene",
+    "flood_confidence",
+    "geography",
+    "scene",
+    "objects",
+    "crowd_overflow",
+    "usable_for_depth",
+    "unusable_reason",
+    "geolocation_clues"
+  ],
+  "properties": {
+    "is_flood_scene": {
+      "type": "boolean"
+    },
+    "flood_confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "type": "string"
+    },
+    "geography": {
+      "required": [
+        "appears_indian",
+        "evidence"
+      ],
+      "properties": {
+        "appears_indian": {
+          "enum": [
+            "yes",
+            "no",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "scene": {
+      "required": [
+        "scene_type",
+        "water_state",
+        "water_appearance",
+        "weather",
+        "viewpoint",
+        "camera_datum",
+        "image_quality",
+        "quality_issues",
+        "wetline_type",
+        "peak_mark_visible",
+        "ordinal_band_guess",
+        "band_guess_basis"
+      ],
+      "properties": {
+        "scene_type": {
+          "enum": [
+            "residential_street",
+            "arterial_road",
+            "underpass",
+            "market",
+            "open_area",
+            "waterbody_overflow",
+            "indoor",
+            "other"
+          ],
+          "type": "string"
+        },
+        "water_state": {
+          "enum": [
+            "still",
+            "flowing_slow",
+            "flowing_fast",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "water_appearance": {
+          "enum": [
+            "clear",
+            "turbid_brown",
+            "sewage_dark",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "weather": {
+          "enum": [
+            "raining",
+            "overcast",
+            "sunny",
+            "night",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "viewpoint": {
+          "enum": [
+            "ground_level",
+            "elevated_vantage",
+            "elevated_window",
+            "vehicle_dashcam",
+            "aerial_drone",
+            "cctv",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "camera_datum": {
+          "enum": [
+            "on_road",
+            "on_raised_structure",
+            "elevated_above_water",
+            "in_vehicle",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "image_quality": {
+          "enum": [
+            "good",
+            "usable",
+            "poor"
+          ],
+          "type": "string"
+        },
+        "quality_issues": {
+          "items": {
+            "enum": [
+              "blur",
+              "rain_streaks",
+              "low_light",
+              "compression",
+              "watermark",
+              "screenshot_ui",
+              "heavy_crop"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "wetline_type": {
+          "enum": [
+            "current_water",
+            "mud_mark_above_water",
+            "wicking_on_fabric",
+            "wet_road_no_standing_water",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "peak_mark_visible": {
+          "type": "boolean"
+        },
+        "ordinal_band_guess": {
+          "enum": [
+            "B0",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "unclear"
+          ],
+          "type": "string"
+        },
+        "band_guess_basis": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "objects": {
+      "items": {
+        "required": [
+          "category",
+          "infra_subtype",
+          "class_specific",
+          "class_confidence",
+          "region_in_image",
+          "submergence_state",
+          "grounding_state",
+          "grounding_basis",
+          "waterline_landmark",
+          "landmark_visibility",
+          "datum_flag",
+          "flow_disturbance",
+          "age_band",
+          "posture",
+          "occluded_by",
+          "distance_band",
+          "usable_as_reference",
+          "notes"
+        ],
+        "properties": {
+          "category": {
+            "enum": [
+              "two_wheeler",
+              "three_wheeler",
+              "car",
+              "bus_truck",
+              "human",
+              "infrastructure",
+              "informal_object",
+              "animal"
+            ],
+            "type": "string"
+          },
+          "class_specific": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "class_confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "region_in_image": {
+            "enum": [
+              "left-near",
+              "left-mid",
+              "left-far",
+              "center-near",
+              "center-mid",
+              "center-far",
+              "right-near",
+              "right-mid",
+              "right-far"
+            ],
+            "type": "string"
+          },
+          "submergence_state": {
+            "enum": [
+              "dry",
+              "partially_submerged",
+              "fully_submerged",
+              "not_in_water"
+            ],
+            "type": "string"
+          },
+          "grounding_state": {
+            "enum": [
+              "grounded",
+              "floating",
+              "on_floating_object",
+              "fallen_over",
+              "drifting_displaced",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "grounding_basis": {
+            "minLength": 5,
+            "type": "string"
+          },
+          "waterline_landmark": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "landmark_visibility": {
+            "enum": [
+              "clear",
+              "partially_occluded",
+              "inferred",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "datum_flag": {
+            "enum": [
+              "on_road",
+              "on_footpath",
+              "on_plinth",
+              "on_median",
+              "on_vehicle",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "flow_disturbance": {
+            "enum": [
+              "none",
+              "bow_wave",
+              "wake",
+              "white_water",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "age_band": {
+            "enum": [
+              "child",
+              "teen",
+              "adult",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "posture": {
+            "enum": [
+              "standing",
+              "walking",
+              "crouching",
+              "sitting",
+              "on_vehicle",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "occluded_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "distance_band": {
+            "enum": [
+              "near",
+              "mid",
+              "far",
+              "unclear"
+            ],
+            "type": "string"
+          },
+          "usable_as_reference": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "infra_subtype": {
+            "enum": [
+              "kerb",
+              "median",
+              "plinth",
+              "steps",
+              "wall",
+              "compound_wall",
+              "pole",
+              "signpost",
+              "bollard",
+              "barrier",
+              "pillar",
+              "building",
+              "railing",
+              "drain_cover",
+              "other",
+              "not_applicable"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "maxItems": 15,
+      "type": "array"
+    },
+    "crowd_overflow": {
+      "required": [
+        "truncated",
+        "estimated_total_objects",
+        "note"
+      ],
+      "properties": {
+        "truncated": {
+          "type": "boolean"
+        },
+        "estimated_total_objects": {
+          "type": "string"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "usable_for_depth": {
+      "type": "boolean"
+    },
+    "unusable_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geolocation_clues": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "type": "object"
+}
